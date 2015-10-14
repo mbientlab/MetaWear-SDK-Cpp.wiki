@@ -17,11 +17,13 @@ Before we use any functionality in the library, users first need to add the Blue
 
 using namespace std;
 
-static void write_to_mw_service(const MblMwMetaWearBoard* board, const uint8_t* command, uint8_t len) {
+static void write_to_mw_service(const MblMwMetaWearBoard* board, 
+        const uint8_t* command, uint8_t len) {
     // put code that writes to the MetaWear Gatt service here
 }
 
-static void received_data_from_mw_sensor(const MblMwDataSignal* signal, const MblMwData* data) {
+static void received_data_from_mw_sensor(const MblMwDataSignal* signal, 
+        const MblMwData* data) {
     // Make sure you copy the bytes from the value field
     // The memory allocated for "data" will be freed after this fn executes
 
@@ -49,7 +51,8 @@ static void received_data_from_mw_sensor(const MblMwDataSignal* signal, const Mb
 Then pass those function to the library by calling mbl_mw_connection_init:
 
 ```C++
-static MblMwConnection connection= {write_to_mw_service, received_data_from_mw_sensor};
+static MblMwConnection connection= {write_to_mw_service, 
+        received_data_from_mw_sensor};
 
 void init_connection() {
     mbl_mw_connection_init(&connection);
@@ -85,7 +88,7 @@ mbl_mw_acc_mma8452q_set_range(my_mw_board, MBL_MW_ACC_MMA8452Q_FSR_8G);
 mbl_mw_acc_mma8452q_write_acceleration_config(my_mw_board);
 ```
 
-Next, we will acquire a reference to the acceleration data signal and indicate that we wish to subscribe to it.  Data from the senor will be received in the function pointed by the MblMwConnection.data_handler variable.
+Next, we will acquire a reference to the acceleration data signal and indicate that we wish to subscribe to it.  Data from the senor will be received in the function pointed by the MblMwConnection.received_sensor_data variable.
 
 ```C
 #include <string.h>
@@ -94,10 +97,11 @@ Next, we will acquire a reference to the acceleration data signal and indicate t
 #include "metawear/types.h"
 
 MblMwDataSignal *mma8452q_accel_signal= mbl_mw_acc_mma8452q_get_acceleration_data_signal(my_mw_board);
-mbl_mw_datasignal_subscribe(mma8452q_accel_signal, mma8452q_acceleration_msg_handler);
+mbl_mw_datasignal_subscribe(mma8452q_accel_signal);
 
-// in this example code, data from the accelerometer is directed to the received_data_from_mw_sensor callback 
-// function with the "signal" parameter equal to mma8452q_accel_signal
+// in this example code, data from the accelerometer is directed to the 
+// received_data_from_mw_sensor callback function with the "signal" parameter 
+// equal to mma8452q_accel_signal
 ```
 
 Finally, we enable the sensor to begin the data stream.
