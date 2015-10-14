@@ -61,7 +61,7 @@ void init_connection() {
 ```
 
 # MblMwMetaWearBoard Type
-Like the [MetaWearBoard](http://mbientlab.com/docs/metawear/android/2.1.0/com/mbientlab/metawear/MetaWearBoard.html)(Android) and [MBLMetaWear](http://mbientlab.com/docs/metawear/ios/1.10.1/Classes/MBLMetaWear.html)(iOS) classes, the MblMwMetaWearBoard type is the starting point for the C++ API.  To instantiate a MblMwMetaWearBoard variable, call the mbl_mw_create_metawear_board method:
+Like the [MetaWearBoard](http://mbientlab.com/docs/metawear/android/2.1.0/com/mbientlab/metawear/MetaWearBoard.html) (Android) and [MBLMetaWear](http://mbientlab.com/docs/metawear/ios/1.10.1/Classes/MBLMetaWear.html) (iOS) classes, the [MblMwMetaWearBoard](http://mbientlab.com/docs/metawear/cpp/0.2.0/metawearboard__fwd_8h.html#a2c238febd06fcaaa403e937489a12652) type is the starting point for the C++ API.  To instantiate a MblMwMetaWearBoard variable, call the mbl_mw_create_metawear_board method:
 
 ```C++
 MblMwMetaWearBoard *my_mw_board= mbl_mw_create_metawear_board();
