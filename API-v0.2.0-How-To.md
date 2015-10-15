@@ -77,6 +77,16 @@ mbl_mw_led_load_preset_pattern(&pattern, MBL_MW_LED_PRESET_SOLID);
 mbl_mw_led_write_pattern(my_mw_board, &pattern, MBL_MW_LED_COLOR_BLUE);
 ```
 
+# Handling Responses
+The MetaWear board will send responses back to your device which will need to be processed.  When a response is received from the MetaWear notification characteristic, pass it to the [mbl_mw_metawearboard_handle_response](http://mbientlab.com/docs/metawear/cpp/0.2.0/metawearboard_8h.html#a4eebfb2fbb6f3bf4071b61aa180e238d) function.  This must be done for all responses received from the MetaWear notification characteristic.
+
+```C
+// Assume this callback function is executed when there is a change in the 
+// the MetaWear notification characteristic
+static void mw_gatt_char_notify_callback(uint8_t *response, uint8_t len) {
+    mbl_mw_metawearboard_handle_response(my_mw_board, response, len);
+}
+```
 # Data Stream
 To stream data to your mobile device, we need to switch the desired sensor to active mode and subscribe to its data stream.  Lets see this in action by setting up a data stream from the accelerometer.
 
