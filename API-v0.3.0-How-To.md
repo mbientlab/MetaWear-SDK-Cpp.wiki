@@ -7,7 +7,8 @@ The MblMwBtleConnection struct holds the functions an MblMwMetaWearBoard instanc
 ```c
 #include "metawear/core/connection.h"
 
-static void write_gatt_char(const MblMwGattChar *characteristic, const uint8_t *value, uint8_t length) {
+static void write_gatt_char(const MblMwGattChar *characteristic, const uint8_t *value, 
+        uint8_t length) {
    // Code to write the value to the characteristic goes here
 }
 
@@ -140,7 +141,8 @@ void setup_activity_monitor() {
 }
 
 void rms_created(MblMwDataProcessor* processor) {
-    mbl_mw_dataprocessor_accumulator_create_size((MblMwDataSignal*) processor, 4, accum_created);
+    mbl_mw_dataprocessor_accumulator_create_size((MblMwDataSignal*) processor, 4, 
+        accum_created);
 }
 
 void accum_created(MblMwDataProcessor* processor) {
@@ -150,8 +152,8 @@ void accum_created(MblMwDataProcessor* processor) {
 
 void buffer_created(MblMwDataProcessor* processor) {
     buffer_state= mbl_mw_dataprocessor_get_state_data_signal(processor);
-    mbl_mw_dataprocessor_time_create((MblMwDataSignal*) accum_processor, MBL_MW_TIME_ABSOLUTE, 30000, 
-            time_created);
+    mbl_mw_dataprocessor_time_create((MblMwDataSignal*) accum_processor, 
+            MBL_MW_TIME_ABSOLUTE, 30000, time_created);
 }
 
 void time_created(MblMwDataProcessor* processor) {
