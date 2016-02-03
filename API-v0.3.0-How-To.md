@@ -85,9 +85,9 @@ void setup_timer() {
 void timer_created(MblMwTimer* timer) {
     gpio_read_timer = timer;
 
-    MblMwDataSignal* gpio_abs_ref = mbl_mw_gpio_get_analog_input_data_signal(board, 0, 
-            MBL_MW_GPIO_ANALOG_READ_MODE_ABS_REF);
     mbl_mw_event_record_commands(timer);
+    // Read analog input from pin 0 when a timer event is fired
+    mbl_mw_gpio_read_analog_input(board, 0, MBL_MW_GPIO_ANALOG_READ_MODE_ABS_REF);
     mbl_mw_event_end_record(timer, commands_recorded);
 }
 
