@@ -1,1 +1,1 @@
-The wiki is currently serving as the how to guide for the C++ API while the project is still undergoing development.  The latest release is [[v0.2.0|API-v0.2.0-How-To]].
+The wiki is currently serving as the how to guide for the C++ API while the project is still undergoing development.  The latest release is [[v0.3.0|API-v0.3.0-How-To]].
