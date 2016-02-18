@@ -30,7 +30,7 @@ The MetaWear gatt service has a characteristic that will change every time the b
 Every call to the read_gatt_char function pointer must have its response forwarded to the **mbl_mw_connection_char_read** function.  
 
 # MblMwMetaWearBoard Type
-When you have setup your MblMwBtleConnection struct, you can instantiate a MblMwMetaWearBoard variable by calling **mbl_mw_create_metawear_board**.  The returned MblMwMetaWearBoard pointer will use the functions pointed to by the MblMwBtleConnection struct passed into the **mbl_mw_create_metawear_board** function.
+When you have setup your MblMwBtleConnection struct, you can instantiate a MblMwMetaWearBoard variable by calling **mbl_mw_metawearboard_create**.  The returned MblMwMetaWearBoard pointer will use the functions pointed to by the MblMwBtleConnection struct passed into the **mbl_mw_metawearboard_create** function.
 
 After you have your pointer, you need to initialize the internal state by calling **mbl_mw_metawearboard_initialize**.  This function is non-blocking and will asynchronously alert the caller when it is completed through a callback function.  You must call this function every time you connect to your MetaWear.
 
