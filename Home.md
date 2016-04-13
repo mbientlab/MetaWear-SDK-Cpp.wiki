@@ -1,1 +1,1 @@
-The wiki is currently serving as the how to guide for the C++ API while the project is still undergoing development.  The latest release is [[v0.3.0|API-v0.3.0-How-To]].
+Documentation on how to use C++ API v0.4.0 and later is available on the MbientLab website (https://mbientlab.com/cppdocs/latest/index.html).
